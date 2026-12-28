@@ -1,0 +1,223 @@
+{
+  "namespace": "Coinbase.DeveloperPlatform",
+  "module": "Coinbase DeveloperPlatform",
+  "outer": "Coinbase",
+  "root": "/v2",
+  "omitted": [
+    "X-Wallet-Auth"
+  ],
+  "operations": {
+    "PUT /v2/customers/{customerId}": "update",
+    "PUT /v2/evm/accounts/{address}": "update",
+    "PUT /v2/evm/smart-accounts/{address}": "update",
+    "PUT /v2/solana/accounts/{address}": "update",
+    "POST /v2/evm/accounts/export/by-name/{name}": "export",
+    "POST /v2/solana/accounts/export/by-name/{name}": "export",
+    "POST /v2/embedded-wallet-api/end-users/{userId}/evm/{address}/send/{asset}": "send",
+    "POST /v2/embedded-wallet-api/end-users/{userId}/solana/{address}/send/{asset}": "send"
+  },
+  "steps": {
+    "/v2/accounts/{accountId}": "account",
+    "/v2/customers/{customerId}": "customer",
+    "/v2/deposit-destinations/{depositDestinationId}": "depositDestination",
+    "/v2/transfers/{transferId}": "transfer",
+    "/v2/payment-sessions/{paymentSessionId}": "paymentSession",
+    "/v2/payment-sessions/{paymentSessionId}/authorizations/{authorizationId}": "authorization",
+    "/v2/payment-sessions/{paymentSessionId}/captures/{captureId}": "capture",
+    "/v2/payment-sessions/{paymentSessionId}/voids/{voidId}": "void",
+    "/v2/payment-sessions/{paymentSessionId}/refunds/{refundId}": "refund",
+    "/v2/mandates/{mandateId}": "mandate",
+    "/v2/mandates/{mandateId}/revocations/{revocationId}": "revocation",
+    "/v2/mandates/{mandateId}/approvals/{approvalId}": "approval",
+    "/v2/disbursements/{disbursementId}": "disbursement",
+    "/v2/end-users/{userId}": "user",
+    "/v2/embedded-wallet-api/evm/borrow-products/{borrowProductId}": "borrowProduct",
+    "/v2/embedded-wallet-api/end-users/{userId}": "user",
+    "/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/user-operations/{userOpHash}": "userOperation",
+    "/v2/evm/eip7702/delegation-operations/{delegationOperationId}": "delegationOperation",
+    "/v2/evm/smart-accounts/{address}/user-operations/{userOpHash}": "userOperation",
+    "/v2/lend/vaults/{vaultId}": "vault",
+    "/v2/policy-engine/policies/{policyId}": "policy",
+    "/v2/data/webhooks/subscriptions/{subscriptionId}": "subscription",
+    "/v2/data/webhooks/subscriptions/{subscriptionId}/matches/{matchId}": "match",
+    "/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries/{deliveryId}": "delivery",
+    "/v2/x402/discovery/bundles/{bundleSlug}": "bundle",
+    "/v2/onramp/verifications/{verificationId}": "verification",
+    "/v2/onramp/orders/{orderId}": "order",
+    "/v2/payment-methods/{paymentMethodId}": "paymentMethod"
+  },
+  "corrections": {
+    "paths": {
+      "/v2/accounts/{accountId}/balances": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/customers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/deposit-destinations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/transfers": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payment-sessions/{paymentSessionId}/authorizations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payment-sessions/{paymentSessionId}/captures": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payment-sessions/{paymentSessionId}/voids": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payment-sessions/{paymentSessionId}/refunds": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payment-sessions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/mandates/{mandateId}/revocations": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/mandates/{mandateId}/approvals": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/mandates": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/disbursements": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/end-users": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/embedded-wallet-api/evm/borrow-products": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/embedded-wallet-api/end-users/{userId}/evm/{address}/lend/positions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/embedded-wallet-api/end-users/{userId}/evm/smart-accounts/{address}/borrow-positions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/evm/accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/evm/smart-accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/evm/token-balances/{network}/{address}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/lend/vaults": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/lend/positions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/policy-engine/policies": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/solana/accounts": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/solana/token-balances/{network}/{address}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/data/evm/token-ownership/{network}/{address}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/data/evm/token-balances/{network}/{address}": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/data/webhooks/subscriptions/{subscriptionId}/matches": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/data/webhooks/subscriptions/{subscriptionId}/deliveries": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/data/webhooks/subscriptions": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/x402/discovery/resources": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/x402/discovery/merchant": {
+        "get": {
+          "x-lists": true
+        }
+      },
+      "/v2/payment-methods": {
+        "get": {
+          "x-lists": true
+        }
+      }
+    }
+  }
+}

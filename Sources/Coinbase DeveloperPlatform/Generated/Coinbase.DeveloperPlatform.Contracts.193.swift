@@ -1,0 +1,30 @@
+public import Coinbase_DeveloperPlatform_Contracts_1
+public import Coinbase_DeveloperPlatform_Types
+public import Coinbase_DeveloperPlatform_Types_1
+
+extension Coinbase.DeveloperPlatform.Path.PaymentSession {
+    public struct Captures: Sendable {
+        package let contract: CoinbaseDeveloperPlatformContracts.API
+        package let paymentSessionId: String
+    }
+}
+
+extension Coinbase.DeveloperPlatform.Path.PaymentSession {
+    public var captures: Coinbase.DeveloperPlatform.Path.PaymentSession.Captures { .init(contract: contract, paymentSessionId: paymentSessionId) }
+}
+
+extension Coinbase.DeveloperPlatform.Path.PaymentSession.Captures {
+    public func list(pageSize: Int64? = nil, pageToken: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Reply.List {
+        try await self.contract.paymentSessions.captures.list(
+            paymentSessionId: self.paymentSessionId,
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.ListQuery(pageSize: pageSize, pageToken: pageToken)
+        )
+    }
+
+    public func create(
+        _ headers: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.CreateHeaders,
+        _ request: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.Create
+    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Capture {
+        try await self.contract.paymentSessions.captures.create(paymentSessionId: self.paymentSessionId, headers, request)
+    }
+}

@@ -1,12 +1,10 @@
 # Notice
 
-`openapi.yaml` in this folder is Coinbase's description of the Coinbase Developer Platform API, copied from
-https://github.com/coinbase/cdp-sdk at commit `91e48a6f775d14d0f45292583829e39b59596c21` (committed 16 December 2026),
-where it has the same name. It was copied on 28 December 2026; it was then the newest version there.
+`openapi.yaml` in this folder is Coinbase's description of the Coinbase Developer Platform API, copied unchanged from
+https://github.com/coinbase/cdp-sdk, where it has the same name on `main`. The weekly update (`.github/workflows/update.yml`) copies it again, from the address
+in `source.json`, so the history of the file says when its copy was made.
 It is licensed under the MIT License, Copyright (c) 2025 Coinbase, the text of which is in `LICENSE`, unchanged from
-that commit (there `LICENSE.md`).
-
-The file was not changed: it is byte-identical to the one at that commit.
+`LICENSE.md` there; the update stops when that text changes.
 
 ## Corrections
 

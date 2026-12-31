@@ -1,7 +1,7 @@
 public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform {
-    @frozen public struct Key: Hashable, Sendable {
+    @frozen public struct Key: Hashable {
         public let identifier: String
         public let secret: Secret
 

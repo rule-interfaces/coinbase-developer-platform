@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/coinbase/cdp-sdk/main/openapi.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/coinbase/cdp-sdk/main/LICENSE.md",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]

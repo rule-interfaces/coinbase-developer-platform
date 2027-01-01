@@ -85,7 +85,7 @@
         ) -> String? {
             do {
                 let header = try IETF.RFC.`7515`.Header(
-                    algorithm: signer.algorithm == .es256 ? "ES256" : "EdDSA",
+                    algorithm: signer.algorithm.description,
                     identifier: identifier,
                     type: "JWT",
                     extensions: extensions

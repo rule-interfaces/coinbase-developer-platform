@@ -24,7 +24,10 @@
                 guard text.contains("BEGIN") else {
                     guard let bytes = IETF.RFC.`4648`.Base64.decode(text), bytes.count == 64 else { throw Failure.key }
                     let seed = bytes.prefix(32).map(\.bitPattern)
-                    return try IETF.RFC.`7518`.Signer(IETF.RFC.`8032`.Ed25519.PrivateKey(rawRepresentation: seed))
+                    return try IETF.RFC.`7518`.Signer(
+                        IETF.RFC.`8032`.Ed25519.PrivateKey(rawRepresentation: seed),
+                        algorithm: .edDSA
+                    )
                 }
                 let message = try IETF.RFC.`7468`.Message(ascii: text)
                 let key = try IETF.RFC.`5915`.ECPrivateKey(derEncoded: message.contents)

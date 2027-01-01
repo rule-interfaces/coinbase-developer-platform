@@ -40,16 +40,15 @@ extension Coinbase.DeveloperPlatform.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Coinbase.DeveloperPlatform.Failure.Explanation.coder.serialize(
-                Coinbase.DeveloperPlatform.Failure.Explanation(kind: type, message: message, correlation: correlation),
-                into: &text
+            text = try Coinbase.DeveloperPlatform.Failure.Explanation.coder.serialize(
+                Coinbase.DeveloperPlatform.Failure.Explanation(kind: type, message: message, correlation: correlation)
             )
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 

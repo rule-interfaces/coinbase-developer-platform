@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path.Evm {
@@ -17,10 +16,10 @@ extension Coinbase.DeveloperPlatform.Path.Evm.Accounts {
         try await self.contract.evm.accounts.list(CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Request.ListQuery(pageSize: pageSize, pageToken: pageToken))
     }
 
-    public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Request.Create
-    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EvmAccount {
-        try await self.contract.evm.accounts.create(headers, request)
+    public func create(name: String? = nil, accountPolicy: String? = nil, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EvmAccount {
+        try await self.contract.evm.accounts.create(
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Request.Create(name: name, accountPolicy: accountPolicy)
+        )
     }
 }

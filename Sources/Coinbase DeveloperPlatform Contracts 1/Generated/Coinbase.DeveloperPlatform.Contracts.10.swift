@@ -61,7 +61,7 @@ extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Authorizations.X40
 }
 
 extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Authorizations.X402.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var paymentSignature: String?
         public var xExternalReferenceId: String?
         public var xCustomerDisplayReferenceCode: String?
@@ -81,7 +81,7 @@ extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Authorizations.X40
 }
 
 extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Authorizations.X402.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var paymentResponse: String?
 
         public init(paymentResponse: String? = nil) {

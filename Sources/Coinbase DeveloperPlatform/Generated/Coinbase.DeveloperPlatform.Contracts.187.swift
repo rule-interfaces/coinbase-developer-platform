@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.PaymentSession {
     public struct Authorizations: Sendable {

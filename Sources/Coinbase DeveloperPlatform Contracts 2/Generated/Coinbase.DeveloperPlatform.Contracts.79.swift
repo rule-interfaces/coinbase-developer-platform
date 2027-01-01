@@ -63,7 +63,7 @@ extension CoinbaseDeveloperPlatformContracts2.Onramp.Verifications {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -89,7 +89,7 @@ extension CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request {
-    public struct SubmitHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SubmitHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

@@ -67,7 +67,7 @@
                 over: network
             )
             _ = try await Coinbase.DeveloperPlatform.Path(Coinbase.DeveloperPlatform.API(over: client))
-                .evm.accounts.create(.init(), .init(name: "my-wallet"))
+                .evm.accounts.create(name: "my-wallet")
             return try #require(asked.withLock { $0.first })
         }
 

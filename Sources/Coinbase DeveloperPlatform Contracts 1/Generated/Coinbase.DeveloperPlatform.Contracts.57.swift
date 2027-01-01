@@ -90,7 +90,7 @@ extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegat
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xDeveloperAuth: String?
         public var xIdempotencyKey: String?
 

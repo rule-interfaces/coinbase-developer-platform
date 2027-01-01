@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path.Onramp {
@@ -14,9 +13,13 @@ extension Coinbase.DeveloperPlatform.Path.Onramp {
 
 extension Coinbase.DeveloperPlatform.Path.Onramp.Verifications {
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.Create
+        channel: CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.Create.Channel,
+        destination: CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.Create.Destination,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.OnrampVerificationInitiation {
-        try await self.contract.onramp.verifications.create(headers, request)
+        try await self.contract.onramp.verifications.create(
+            CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.Create(channel: channel, destination: destination)
+        )
     }
 }

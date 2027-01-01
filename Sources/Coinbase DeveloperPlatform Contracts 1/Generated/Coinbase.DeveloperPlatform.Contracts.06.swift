@@ -97,7 +97,7 @@ extension CoinbaseDeveloperPlatformContracts1.DepositDestinations.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.DepositDestinations.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

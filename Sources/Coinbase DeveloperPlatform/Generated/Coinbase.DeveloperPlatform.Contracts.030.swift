@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Send {
     public struct Transaction: Sendable {
@@ -14,10 +13,24 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Send {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Send.Transaction {
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.Create
+        address: String,
+        network: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.Create.Network,
+        transaction: String,
+        projectId: String? = nil,
+        walletSecretId: String? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Reply.Create {
-        try await self.contract.embeddedWalletApi.endUsers.evm.send.transaction.create(userId: self.userId, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.evm.send.transaction.create(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Transaction.Request.Create(
+                address: address,
+                network: network,
+                transaction: transaction,
+                walletSecretId: walletSecretId
+            )
+        )
     }
 }

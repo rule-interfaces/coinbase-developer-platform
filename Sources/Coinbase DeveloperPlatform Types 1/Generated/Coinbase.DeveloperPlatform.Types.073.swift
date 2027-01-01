@@ -5,16 +5,16 @@ public import JSON_Macros
 extension Coinbase.DeveloperPlatform {
     @Coded(keys: .snake, nulls: .omitted)
     public struct CustomerAddress: Hashable, Sendable, JSON.Coded {
-        public var line1: JSON?
-        public var line2: JSON?
-        public var city: JSON?
-        public var state: JSON?
+        public var line1: String?
+        public var line2: String?
+        public var city: String?
+        public var state: String?
         @Named("postCode")
-        public var postCode: JSON?
+        public var postCode: String?
         @Named("countryCode")
         public var countryCode: String?
 
-        public init(line1: JSON? = nil, line2: JSON? = nil, city: JSON? = nil, state: JSON? = nil, postCode: JSON? = nil, countryCode: String? = nil) {
+        public init(line1: String? = nil, line2: String? = nil, city: String? = nil, state: String? = nil, postCode: String? = nil, countryCode: String? = nil) {
             self.line1 = line1
             self.line2 = line2
             self.city = city

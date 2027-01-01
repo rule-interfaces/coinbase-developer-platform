@@ -15,7 +15,7 @@ extension Coinbase.DeveloperPlatform {
         public var topUpLinkId: String
         @Named("topUpAmount")
         public var topUpAmount: String
-        public var asset: String
+        public let asset: Coinbase.DeveloperPlatform.TopUpLink.Asset
         @Named("customerDisplay")
         public var customerDisplay: Coinbase.DeveloperPlatform.TopUpCustomerDisplay
         @Named("topUpUrl")
@@ -32,13 +32,34 @@ extension Coinbase.DeveloperPlatform {
         public init(
             topUpLinkId: String,
             topUpAmount: String,
-            asset: String,
             customerDisplay: Coinbase.DeveloperPlatform.TopUpCustomerDisplay,
             topUpUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
             expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             orderTotalAmount: String? = nil,
             redirectUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
+        ) {
+            self.topUpLinkId = topUpLinkId
+            self.topUpAmount = topUpAmount
+            self.customerDisplay = customerDisplay
+            self.topUpUrl = topUpUrl
+            self.expiresAt = expiresAt
+            self.createdAt = createdAt
+            self.orderTotalAmount = orderTotalAmount
+            self.redirectUrl = redirectUrl
+            self.asset = .usdc
+        }
+
+        private init(
+            topUpLinkId: String,
+            topUpAmount: String,
+            asset: Coinbase.DeveloperPlatform.TopUpLink.Asset,
+            customerDisplay: Coinbase.DeveloperPlatform.TopUpCustomerDisplay,
+            topUpUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            orderTotalAmount: String?,
+            redirectUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         ) {
             self.topUpLinkId = topUpLinkId
             self.topUpAmount = topUpAmount
@@ -50,5 +71,15 @@ extension Coinbase.DeveloperPlatform {
             self.orderTotalAmount = orderTotalAmount
             self.redirectUrl = redirectUrl
         }
+    }
+}
+
+extension Coinbase.DeveloperPlatform.TopUpLink.Asset {
+    public var description: String { rawValue }
+}
+
+extension Coinbase.DeveloperPlatform.TopUpLink {
+    public enum Asset: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case usdc
     }
 }

@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 public import HTTP
 public import HTTP_Router_Reply
 

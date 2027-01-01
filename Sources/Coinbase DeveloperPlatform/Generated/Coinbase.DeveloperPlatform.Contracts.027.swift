@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Sign {
     public struct Message: Sendable {
@@ -14,10 +13,18 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Sign {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Sign.Message {
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Request.Create
+        address: String,
+        message: String,
+        projectId: String? = nil,
+        walletSecretId: String? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Reply.Create {
-        try await self.contract.embeddedWalletApi.endUsers.evm.sign.message.create(userId: self.userId, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.evm.sign.message.create(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sign.Message.Request.Create(address: address, message: message, walletSecretId: walletSecretId)
+        )
     }
 }

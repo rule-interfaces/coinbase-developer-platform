@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path.PaymentSession {
@@ -22,9 +21,23 @@ extension Coinbase.DeveloperPlatform.Path.PaymentSession.Captures {
     }
 
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.Create
+        finalCapture: Bool,
+        amount: String? = nil,
+        metadata: [String: String]? = nil,
+        externalReferenceId: String? = nil,
+        customerDisplay: Coinbase.DeveloperPlatform.OperationCustomerDisplay? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Capture {
-        try await self.contract.paymentSessions.captures.create(paymentSessionId: self.paymentSessionId, headers, request)
+        try await self.contract.paymentSessions.captures.create(
+            paymentSessionId: self.paymentSessionId,
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request.Create(
+                finalCapture: finalCapture,
+                amount: amount,
+                metadata: metadata,
+                externalReferenceId: externalReferenceId,
+                customerDisplay: customerDisplay
+            )
+        )
     }
 }

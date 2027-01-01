@@ -1,6 +1,5 @@
 public import Coder
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 public import Email
 
 extension Coinbase.DeveloperPlatform.Path.EndUsers {

@@ -43,7 +43,7 @@ extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Export.ByName {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Export.ByName.Request {
-    public struct ExportHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ExportHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

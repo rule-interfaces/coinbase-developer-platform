@@ -44,7 +44,7 @@ extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Sign.Message {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Sign.Message.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

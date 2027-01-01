@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_2
+import Coinbase_DeveloperPlatform_Contracts_2
 public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
@@ -14,10 +14,11 @@ extension Coinbase.DeveloperPlatform.Path.Onramp {
 }
 
 extension Coinbase.DeveloperPlatform.Path.Onramp.Verification {
-    public func submit(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.SubmitHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.Submit
-    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.OnrampVerificationConfirmation {
-        try await self.contract.onramp.verifications.submit(verificationId: self.verificationId, headers, request)
+    public func submit(otpCode: String, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.OnrampVerificationConfirmation {
+        try await self.contract.onramp.verifications.submit(
+            verificationId: self.verificationId,
+            CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.SubmitHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Onramp.Verifications.Request.Submit(otpCode: otpCode)
+        )
     }
 }

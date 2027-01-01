@@ -69,7 +69,7 @@ extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Sma
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.SmartAccounts.Request {
-    public struct SendHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SendHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
         public var xDeveloperAuth: String?
 

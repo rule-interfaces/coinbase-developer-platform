@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Delegation {
@@ -13,11 +13,12 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Delegation {
 }
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Delegation.Revoke {
-    public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Revoke.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Revoke.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Revoke.Request.Create
-    ) async throws(Coinbase.DeveloperPlatform.Failure) {
-        try await self.contract.embeddedWalletApi.endUsers.delegation.revoke.create(userId: self.userId, query, headers, request)
+    public func create(projectId: String? = nil, walletSecretId: String? = nil, xDeveloperAuth: String? = nil, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) {
+        try await self.contract.embeddedWalletApi.endUsers.delegation.revoke.create(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Revoke.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Revoke.Request.CreateHeaders(xDeveloperAuth: xDeveloperAuth, xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Revoke.Request.Create(walletSecretId: walletSecretId)
+        )
     }
 }

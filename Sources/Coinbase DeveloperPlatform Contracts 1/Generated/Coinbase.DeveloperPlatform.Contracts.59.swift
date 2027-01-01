@@ -118,7 +118,7 @@ extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Address
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Address.Delegation.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -155,7 +155,7 @@ extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Address
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Address.Delegation.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xDeveloperAuth: String?
         public var xIdempotencyKey: String?
 

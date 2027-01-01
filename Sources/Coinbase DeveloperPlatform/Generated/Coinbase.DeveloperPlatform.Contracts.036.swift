@@ -1,5 +1,7 @@
+public import Coder
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
+public import IETF_RFC_3986
+public import JSON
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Address {
     public struct BorrowPositions: Sendable {
@@ -27,9 +29,28 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Address.Bor
     }
 
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.SmartAccounts.BorrowPositions.Request.CreateQuery,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.SmartAccounts.BorrowPositions.Request.Create
+        borrowProductId: String,
+        collateralAmount: String,
+        loanAmount: String,
+        walletSecretId: String,
+        useCdpPaymaster: Bool,
+        projectId: String? = nil,
+        paymasterUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        paymasterContext: JSON? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EvmUserOperation {
-        try await self.contract.embeddedWalletApi.endUsers.evm.smartAccounts.borrowPositions.create(userId: self.userId, address: self.address, query, request)
+        try await self.contract.embeddedWalletApi.endUsers.evm.smartAccounts.borrowPositions.create(
+            userId: self.userId,
+            address: self.address,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.SmartAccounts.BorrowPositions.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.SmartAccounts.BorrowPositions.Request.Create(
+                borrowProductId: borrowProductId,
+                collateralAmount: collateralAmount,
+                loanAmount: loanAmount,
+                walletSecretId: walletSecretId,
+                useCdpPaymaster: useCdpPaymaster,
+                paymasterUrl: paymasterUrl,
+                paymasterContext: paymasterContext
+            )
+        )
     }
 }

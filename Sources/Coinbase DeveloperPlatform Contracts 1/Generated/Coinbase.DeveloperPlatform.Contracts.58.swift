@@ -61,7 +61,7 @@ extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Address
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Address.Delegation.Revoke.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xDeveloperAuth: String?
         public var xIdempotencyKey: String?
 

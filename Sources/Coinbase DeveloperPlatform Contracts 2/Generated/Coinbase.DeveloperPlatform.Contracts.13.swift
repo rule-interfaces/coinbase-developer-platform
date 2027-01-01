@@ -45,7 +45,7 @@ extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Lend.RedeemFees {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Lend.RedeemFees.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

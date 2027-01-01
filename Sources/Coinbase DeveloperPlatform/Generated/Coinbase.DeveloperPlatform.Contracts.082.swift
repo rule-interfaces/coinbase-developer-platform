@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Eip7702 {
     public struct Delegation: Sendable {
@@ -14,9 +13,14 @@ extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Eip7702 {
 
 extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Eip7702.Delegation {
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Request.Create
+        network: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Request.Create.Network,
+        enableSpendPermissions: Bool? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Reply.Create {
-        try await self.contract.evm.accounts.eip7702.delegation.create(address: self.address, headers, request)
+        try await self.contract.evm.accounts.eip7702.delegation.create(
+            address: self.address,
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Request.Create(network: network, enableSpendPermissions: enableSpendPermissions)
+        )
     }
 }

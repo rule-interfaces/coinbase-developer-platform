@@ -49,7 +49,7 @@ extension CoinbaseDeveloperPlatformContracts2.Onramp.Sessions {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Onramp.Sessions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xOnrampPartnerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>?
 
         public init(xOnrampPartnerId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil) {

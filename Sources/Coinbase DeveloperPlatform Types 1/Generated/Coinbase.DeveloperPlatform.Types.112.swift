@@ -3,7 +3,7 @@ public import JSON
 public import JSON_Macros
 
 extension Coinbase.DeveloperPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct GetSwapPriceResponse: Hashable, Sendable, JSON.Coded {
         @Named("blockNumber")
         public var blockNumber: String
@@ -54,7 +54,7 @@ extension Coinbase.DeveloperPlatform {
 }
 
 extension Coinbase.DeveloperPlatform.GetSwapPriceResponse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Fees: Hashable, Sendable, JSON.Coded {
         @Named("gasFee")
         public var gasFee: Coinbase.DeveloperPlatform.TokenFee?
@@ -69,7 +69,7 @@ extension Coinbase.DeveloperPlatform.GetSwapPriceResponse {
 }
 
 extension Coinbase.DeveloperPlatform.GetSwapPriceResponse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Issues: Hashable, Sendable, JSON.Coded {
         @Named("simulationIncomplete")
         public var simulationIncomplete: Bool

@@ -42,7 +42,7 @@ extension CoinbaseDeveloperPlatformContracts1.EndUsers.Import {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EndUsers.Import.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

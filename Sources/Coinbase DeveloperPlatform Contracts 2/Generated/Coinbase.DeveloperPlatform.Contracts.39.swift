@@ -180,7 +180,7 @@ extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -229,7 +229,7 @@ extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -264,7 +264,7 @@ extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -286,7 +286,7 @@ extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
-    public struct PauseHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct PauseHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -320,7 +320,7 @@ extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request {
-    public struct ResumeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ResumeHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

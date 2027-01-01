@@ -16,6 +16,7 @@ extension Coinbase.DeveloperPlatform.Path.Data.Webhooks.Subscription {
 }
 
 extension Coinbase.DeveloperPlatform.Path.Data.Webhooks.Subscription.Events {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get(
         eventId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
         minCreatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,

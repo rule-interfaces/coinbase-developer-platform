@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path {
@@ -15,10 +15,11 @@ extension Coinbase.DeveloperPlatform.Path {
 extension Coinbase.DeveloperPlatform.Path.Mandate {
     public func get() async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Mandate { try await self.contract.mandates.get(mandateId: self.mandateId) }
 
-    public func cancel(
-        _ headers: CoinbaseDeveloperPlatformContracts1.Mandates.Request.CancelHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.Mandates.Request.Cancel
-    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Mandate {
-        try await self.contract.mandates.cancel(mandateId: self.mandateId, headers, request)
+    public func cancel(reason: String? = nil, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Mandate {
+        try await self.contract.mandates.cancel(
+            mandateId: self.mandateId,
+            CoinbaseDeveloperPlatformContracts1.Mandates.Request.CancelHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.Mandates.Request.Cancel(reason: reason)
+        )
     }
 }

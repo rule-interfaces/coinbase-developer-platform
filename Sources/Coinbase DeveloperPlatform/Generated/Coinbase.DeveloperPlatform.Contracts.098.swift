@@ -1,5 +1,6 @@
+public import Coder
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
+public import IETF_RFC_3986
 
 extension Coinbase.DeveloperPlatform.Path.Evm.SmartAccounts.Item.SpendPermissions {
     public struct Revoke: Sendable {
@@ -14,9 +15,15 @@ extension Coinbase.DeveloperPlatform.Path.Evm.SmartAccounts.Item.SpendPermission
 
 extension Coinbase.DeveloperPlatform.Path.Evm.SmartAccounts.Item.SpendPermissions.Revoke {
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions.Revoke.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions.Revoke.Request.Create
+        network: CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions.Revoke.Request.Create.Network,
+        permissionHash: String,
+        paymasterUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EvmUserOperation {
-        try await self.contract.evm.smartAccounts.spendPermissions.revoke.create(address: self.address, headers, request)
+        try await self.contract.evm.smartAccounts.spendPermissions.revoke.create(
+            address: self.address,
+            CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions.Revoke.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions.Revoke.Request.Create(network: network, permissionHash: permissionHash, paymasterUrl: paymasterUrl)
+        )
     }
 }

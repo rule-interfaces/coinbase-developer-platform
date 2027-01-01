@@ -50,7 +50,7 @@ extension CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Evm.SmartAccounts.SpendPermissions.RequestValues {
-    public struct CallAsFunctionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

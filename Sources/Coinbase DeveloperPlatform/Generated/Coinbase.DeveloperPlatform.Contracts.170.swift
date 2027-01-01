@@ -1,6 +1,5 @@
 public import Coder
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 public import IETF_RFC_3986
 

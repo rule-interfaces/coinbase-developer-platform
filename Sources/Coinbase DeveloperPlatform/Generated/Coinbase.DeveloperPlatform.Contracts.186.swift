@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path {
@@ -17,10 +17,11 @@ extension Coinbase.DeveloperPlatform.Path.PaymentSession {
         try await self.contract.paymentSessions.get(paymentSessionId: self.paymentSessionId)
     }
 
-    public func cancel(
-        _ headers: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Request.CancelHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Request.Cancel
-    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.PaymentSession {
-        try await self.contract.paymentSessions.cancel(paymentSessionId: self.paymentSessionId, headers, request)
+    public func cancel(cancellationReason: String? = nil, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.PaymentSession {
+        try await self.contract.paymentSessions.cancel(
+            paymentSessionId: self.paymentSessionId,
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Request.CancelHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Request.Cancel(cancellationReason: cancellationReason)
+        )
     }
 }

@@ -117,7 +117,7 @@ extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -141,7 +141,7 @@ extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -165,7 +165,7 @@ extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request {
-    public struct ExportAddressHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ExportAddressHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

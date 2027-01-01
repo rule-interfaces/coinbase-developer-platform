@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
@@ -15,9 +15,15 @@ extension Coinbase.DeveloperPlatform.Path.Mandate.Approvals {
 
 extension Coinbase.DeveloperPlatform.Path.Mandate.Approvals.Wallet {
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.Mandates.Approvals.Wallet.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.Mandates.Approvals.Wallet.Request.Create
+        optionId: String,
+        signedPayloads: [Coinbase.DeveloperPlatform.OnchainSignedPayload],
+        metadata: [String: String]? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Approval {
-        try await self.contract.mandates.approvals.wallet.create(mandateId: self.mandateId, headers, request)
+        try await self.contract.mandates.approvals.wallet.create(
+            mandateId: self.mandateId,
+            CoinbaseDeveloperPlatformContracts1.Mandates.Approvals.Wallet.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.Mandates.Approvals.Wallet.Request.Create(optionId: optionId, signedPayloads: signedPayloads, metadata: metadata)
+        )
     }
 }

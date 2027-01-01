@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 public import Form
 
 extension Coinbase.DeveloperPlatform.Path.Lend {

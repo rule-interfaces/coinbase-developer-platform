@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item {
     public struct Sign: Sendable {
@@ -14,9 +13,13 @@ extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item {
 
 extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Sign {
     public func callAsFunction(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.RequestValues.CallAsFunctionHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.RequestValues.CallAsFunction
+        hash: String,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.Reply.CallAsFunction {
-        try await self.contract.evm.accounts.sign(address: self.address, headers, request)
+        try await self.contract.evm.accounts.sign(
+            address: self.address,
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.RequestValues.CallAsFunctionHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.RequestValues.CallAsFunction(hash: hash)
+        )
     }
 }

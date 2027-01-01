@@ -1,5 +1,7 @@
+public import Coder
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
+public import IETF_RFC_3986
+public import JSON
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Item {
     public struct Asset: Sendable {
@@ -16,10 +18,32 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Item {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Item.Asset {
     public func send(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.SendQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.SendHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.Send
+        to: String,
+        amount: String,
+        network: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.Send.Network,
+        projectId: String? = nil,
+        useCdpPaymaster: Bool? = nil,
+        paymasterUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+        paymasterContext: JSON? = nil,
+        walletSecretId: String? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Reply.Send {
-        try await self.contract.embeddedWalletApi.endUsers.evm.send.send(userId: self.userId, address: self.address, asset: self.asset, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.evm.send.send(
+            userId: self.userId,
+            address: self.address,
+            asset: self.asset,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.SendQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.SendHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Send.Request.Send(
+                to: to,
+                amount: amount,
+                network: network,
+                useCdpPaymaster: useCdpPaymaster,
+                paymasterUrl: paymasterUrl,
+                paymasterContext: paymasterContext,
+                walletSecretId: walletSecretId
+            )
+        )
     }
 }

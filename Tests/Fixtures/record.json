@@ -199,6 +199,9 @@
     "PUT /v2/solana/accounts/{address}": "solana.accounts(_:).update"
   },
   "cases": {
+    "Coinbase.DeveloperPlatform.API.Acceptance.TopUpLinks.Request.Create.Asset": {
+      "usdc": "usdc"
+    },
     "Coinbase.DeveloperPlatform.API.Accounts.Request.ListQuery.TypeValue": {
       "business": "business",
       "cdp": "cdp",
@@ -2562,6 +2565,9 @@
       "optimism": "optimism",
       "polygon": "polygon"
     },
+    "Coinbase.DeveloperPlatform.TopUpLink.Asset": {
+      "usdc": "usdc"
+    },
     "Coinbase.DeveloperPlatform.Transfer.Status": {
       "completed": "completed",
       "failed": "failed",
@@ -2922,6 +2928,7 @@
   },
   "nested": [
     "Coinbase.DeveloperPlatform.API.Acceptance.TopUpLinks.Request.Create",
+    "Coinbase.DeveloperPlatform.API.Acceptance.TopUpLinks.Request.Create.Asset",
     "Coinbase.DeveloperPlatform.API.Acceptance.TopUpLinks.Request.CreateHeaders",
     "Coinbase.DeveloperPlatform.API.Acceptance.TopUpLinks.Request.CreateHeaders.Values",
     "Coinbase.DeveloperPlatform.API.Accounts.Balances.Reply.List",
@@ -3682,6 +3689,7 @@
     "Coinbase.DeveloperPlatform.SwiftPaymentMethod.PaymentRail",
     "Coinbase.DeveloperPlatform.TelegramAuthentication.TypeValue",
     "Coinbase.DeveloperPlatform.Token.Network",
+    "Coinbase.DeveloperPlatform.TopUpLink.Asset",
     "Coinbase.DeveloperPlatform.Transfer.Status",
     "Coinbase.DeveloperPlatform.TransferAmountCriterion.Currency",
     "Coinbase.DeveloperPlatform.TransferAmountCriterion.TypeValue",

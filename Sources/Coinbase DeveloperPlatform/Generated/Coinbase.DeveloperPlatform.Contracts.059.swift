@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Sign {
     public struct Transaction: Sendable {
@@ -14,10 +13,24 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Sign {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Sign.Transaction {
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.Create
+        address: String,
+        transaction: String,
+        projectId: String? = nil,
+        network: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.Create.Network? = nil,
+        walletSecretId: String? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Reply.Create {
-        try await self.contract.embeddedWalletApi.endUsers.solana.sign.transaction.create(userId: self.userId, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.solana.sign.transaction.create(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.Transaction.Request.Create(
+                address: address,
+                transaction: transaction,
+                network: network,
+                walletSecretId: walletSecretId
+            )
+        )
     }
 }

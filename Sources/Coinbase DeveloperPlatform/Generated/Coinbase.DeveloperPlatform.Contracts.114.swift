@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.PolicyEngine {
     public struct Policies: Sendable {
@@ -24,10 +23,16 @@ extension Coinbase.DeveloperPlatform.Path.PolicyEngine.Policies {
     }
 
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.Create
+        scope: CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.Create.Scope,
+        rules: [Coinbase.DeveloperPlatform.Rule],
+        groupType: CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.CreateQuery.GroupType? = nil,
+        description: String? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Policy {
-        try await self.contract.policyEngine.policies.create(query, headers, request)
+        try await self.contract.policyEngine.policies.create(
+            CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.CreateQuery(groupType: groupType),
+            CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.PolicyEngine.Policies.Request.Create(scope: scope, rules: rules, description: description)
+        )
     }
 }

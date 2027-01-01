@@ -1,6 +1,6 @@
 public import Coder
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
+public import Coinbase_DeveloperPlatform_Types_1
 public import Email
 public import IETF_RFC_3339
 
@@ -56,9 +56,30 @@ extension Coinbase.DeveloperPlatform.Path.Transfers {
     }
 
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.Transfers.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.Transfers.Request.Create
+        source: Coinbase.DeveloperPlatform.TransfersAccount,
+        target: Coinbase.DeveloperPlatform.TransferTarget,
+        amount: String,
+        asset: String,
+        execute: Bool,
+        amountType: CoinbaseDeveloperPlatformContracts1.Transfers.Request.Create.AmountType? = nil,
+        validateOnly: Bool? = nil,
+        metadata: [String: String]? = nil,
+        travelRule: Coinbase.DeveloperPlatform.TravelRule? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Transfer {
-        try await self.contract.transfers.create(headers, request)
+        try await self.contract.transfers.create(
+            CoinbaseDeveloperPlatformContracts1.Transfers.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.Transfers.Request.Create(
+                source: source,
+                target: target,
+                amount: amount,
+                asset: asset,
+                execute: execute,
+                amountType: amountType,
+                validateOnly: validateOnly,
+                metadata: metadata,
+                travelRule: travelRule
+            )
+        )
     }
 }

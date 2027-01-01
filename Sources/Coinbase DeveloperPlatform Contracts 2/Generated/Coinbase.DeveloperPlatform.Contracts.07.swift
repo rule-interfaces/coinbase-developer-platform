@@ -47,7 +47,7 @@ extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.RequestValues {
-    public struct CallAsFunctionHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CallAsFunctionHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

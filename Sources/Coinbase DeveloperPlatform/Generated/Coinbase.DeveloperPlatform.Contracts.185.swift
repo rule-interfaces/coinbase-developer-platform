@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
@@ -21,9 +21,23 @@ extension Coinbase.DeveloperPlatform.Path.Transfer {
     }
 
     public func travelRule(
-        _ headers: CoinbaseDeveloperPlatformContracts1.Transfers.Request.TravelRuleHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.Transfers.Request.TravelRule
+        isSelf: Bool? = nil,
+        isIntermediary: Bool? = nil,
+        attestVerifiedWalletOwnership: Bool? = nil,
+        originator: Coinbase.DeveloperPlatform.DepositTravelRuleOriginator? = nil,
+        beneficiary: Coinbase.DeveloperPlatform.DepositTravelRuleBeneficiary? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.DepositTravelRuleResponse {
-        try await self.contract.transfers.travelRule(transferId: self.transferId, headers, request)
+        try await self.contract.transfers.travelRule(
+            transferId: self.transferId,
+            CoinbaseDeveloperPlatformContracts1.Transfers.Request.TravelRuleHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.Transfers.Request.TravelRule(
+                isSelf: isSelf,
+                isIntermediary: isIntermediary,
+                attestVerifiedWalletOwnership: attestVerifiedWalletOwnership,
+                originator: originator,
+                beneficiary: beneficiary
+            )
+        )
     }
 }

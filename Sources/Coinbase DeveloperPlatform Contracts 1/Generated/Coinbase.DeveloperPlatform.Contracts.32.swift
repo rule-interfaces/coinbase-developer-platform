@@ -136,7 +136,7 @@ extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -172,7 +172,7 @@ extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
-    public struct EvmHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct EvmHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -182,7 +182,7 @@ extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
-    public struct EvmSmartAccountHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct EvmSmartAccountHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -204,7 +204,7 @@ extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.EndUsers.Request {
-    public struct SolanaHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct SolanaHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

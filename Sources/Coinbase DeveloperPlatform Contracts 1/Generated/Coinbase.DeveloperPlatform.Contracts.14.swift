@@ -87,7 +87,7 @@ extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Captures.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

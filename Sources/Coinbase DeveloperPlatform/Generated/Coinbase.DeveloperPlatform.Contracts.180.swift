@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
@@ -16,11 +16,12 @@ extension Coinbase.DeveloperPlatform.Path.Account {
 extension Coinbase.DeveloperPlatform.Path.Account.Policy {
     public func get() async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.AppliedAccountPolicy { try await self.contract.accounts.policy.get(accountId: self.accountId) }
 
-    public func replace(
-        _ headers: CoinbaseDeveloperPlatformContracts1.Accounts.Policy.Request.ReplaceHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.Accounts.Policy.Request.Replace
-    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.AccountPolicy {
-        try await self.contract.accounts.policy.replace(accountId: self.accountId, headers, request)
+    public func replace(accountPolicyId: String, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.AccountPolicy {
+        try await self.contract.accounts.policy.replace(
+            accountId: self.accountId,
+            CoinbaseDeveloperPlatformContracts1.Accounts.Policy.Request.ReplaceHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.Accounts.Policy.Request.Replace(accountPolicyId: accountPolicyId)
+        )
     }
 
     public func delete(xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) {

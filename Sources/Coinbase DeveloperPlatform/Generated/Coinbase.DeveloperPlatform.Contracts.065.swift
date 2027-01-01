@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Item {
     public struct Asset: Sendable {
@@ -16,10 +15,30 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Item {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Item.Asset {
     public func send(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.SendQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.SendHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.Send
+        to: String,
+        amount: String,
+        network: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.Send.Network,
+        projectId: String? = nil,
+        createRecipientAta: Bool? = nil,
+        walletSecretId: String? = nil,
+        useCdpSponsor: Bool? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Reply.Send {
-        try await self.contract.embeddedWalletApi.endUsers.solana.send.send(userId: self.userId, address: self.address, asset: self.asset, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.solana.send.send(
+            userId: self.userId,
+            address: self.address,
+            asset: self.asset,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.SendQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.SendHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Send.Request.Send(
+                to: to,
+                amount: amount,
+                network: network,
+                createRecipientAta: createRecipientAta,
+                walletSecretId: walletSecretId,
+                useCdpSponsor: useCdpSponsor
+            )
+        )
     }
 }

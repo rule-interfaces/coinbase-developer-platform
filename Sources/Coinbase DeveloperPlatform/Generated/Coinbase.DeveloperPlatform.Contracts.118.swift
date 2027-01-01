@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path.Solana {
@@ -17,10 +16,10 @@ extension Coinbase.DeveloperPlatform.Path.Solana.Accounts {
         try await self.contract.solana.accounts.list(CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request.ListQuery(pageSize: pageSize, pageToken: pageToken))
     }
 
-    public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request.Create
-    ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.SolanaAccount {
-        try await self.contract.solana.accounts.create(headers, request)
+    public func create(name: String? = nil, accountPolicy: String? = nil, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.SolanaAccount {
+        try await self.contract.solana.accounts.create(
+            CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Request.Create(name: name, accountPolicy: accountPolicy)
+        )
     }
 }

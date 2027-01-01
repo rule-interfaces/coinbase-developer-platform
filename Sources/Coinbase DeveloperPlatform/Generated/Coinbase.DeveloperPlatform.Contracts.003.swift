@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 public import Form
 
@@ -24,9 +23,14 @@ extension Coinbase.DeveloperPlatform.Path.Accounts {
     }
 
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.Accounts.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.Accounts.Request.Create
+        owner: String? = nil,
+        name: String? = nil,
+        compliance: Coinbase.DeveloperPlatform.Compliance? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Account {
-        try await self.contract.accounts.create(headers, request)
+        try await self.contract.accounts.create(
+            CoinbaseDeveloperPlatformContracts1.Accounts.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.Accounts.Request.Create(owner: owner, name: name, compliance: compliance)
+        )
     }
 }

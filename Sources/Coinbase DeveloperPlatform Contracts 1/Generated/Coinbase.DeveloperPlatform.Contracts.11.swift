@@ -49,7 +49,7 @@ extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Authorizations.Coi
 }
 
 extension CoinbaseDeveloperPlatformContracts1.PaymentSessions.Authorizations.CoinbaseValue.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var cbAuthzId: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var xIdempotencyKey: String?
 

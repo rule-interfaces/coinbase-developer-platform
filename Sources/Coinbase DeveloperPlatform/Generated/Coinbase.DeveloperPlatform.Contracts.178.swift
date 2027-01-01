@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_3
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path {
     public struct PaymentMethods: Sendable {

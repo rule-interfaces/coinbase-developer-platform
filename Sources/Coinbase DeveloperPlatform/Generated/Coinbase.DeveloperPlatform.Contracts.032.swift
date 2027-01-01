@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Eip7702 {
     public struct Delegation: Sendable {
@@ -14,10 +13,24 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Eip7702 {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Eip7702.Delegation {
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.Create
+        address: String,
+        network: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.Create.Network,
+        projectId: String? = nil,
+        enableSpendPermissions: Bool? = nil,
+        walletSecretId: String? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Reply.Create {
-        try await self.contract.embeddedWalletApi.endUsers.evm.eip7702.delegation.create(userId: self.userId, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.evm.eip7702.delegation.create(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Eip7702.Delegation.Request.Create(
+                address: address,
+                network: network,
+                enableSpendPermissions: enableSpendPermissions,
+                walletSecretId: walletSecretId
+            )
+        )
     }
 }

@@ -48,7 +48,7 @@ extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Eip7702.Delegation.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

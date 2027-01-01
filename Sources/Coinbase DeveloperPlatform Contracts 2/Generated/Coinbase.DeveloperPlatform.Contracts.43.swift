@@ -42,7 +42,7 @@ extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Import {
 }
 
 extension CoinbaseDeveloperPlatformContracts2.Solana.Accounts.Import.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {

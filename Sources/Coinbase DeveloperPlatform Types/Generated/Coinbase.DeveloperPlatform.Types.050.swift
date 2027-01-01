@@ -7,7 +7,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Coinbase.DeveloperPlatform {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct X402ValidateResponse: Hashable, Sendable, JSON.Coded {
         public var valid: Bool
         public var preflight: [Coinbase.DeveloperPlatform.X402ValidateCheck]

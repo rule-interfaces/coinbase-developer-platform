@@ -46,7 +46,7 @@ extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks {
 }
 
 extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xIdempotencyKey: String?
 
         public init(xIdempotencyKey: String? = nil) {
@@ -60,7 +60,7 @@ extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request {
     public struct Create: Hashable, Sendable, JSON.Coded {
         @Named("topUpAmount")
         public var topUpAmount: String
-        public var asset: String
+        public let asset: CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request.Create.Asset
         @Named("orderTotalAmount")
         public var orderTotalAmount: String?
         @Named("redirectUrl")
@@ -70,10 +70,23 @@ extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request {
 
         public init(
             topUpAmount: String,
-            asset: String,
             orderTotalAmount: String? = nil,
             redirectUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             customerDisplay: Coinbase.DeveloperPlatform.TopUpCustomerDisplayInput? = nil
+        ) {
+            self.topUpAmount = topUpAmount
+            self.orderTotalAmount = orderTotalAmount
+            self.redirectUrl = redirectUrl
+            self.customerDisplay = customerDisplay
+            self.asset = .usdc
+        }
+
+        private init(
+            topUpAmount: String,
+            asset: CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request.Create.Asset,
+            orderTotalAmount: String?,
+            redirectUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?,
+            customerDisplay: Coinbase.DeveloperPlatform.TopUpCustomerDisplayInput?
         ) {
             self.topUpAmount = topUpAmount
             self.asset = asset
@@ -107,5 +120,15 @@ extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request.Crea
         public init(xIdempotencyKey: String? = nil) {
             self.xIdempotencyKey = xIdempotencyKey
         }
+    }
+}
+
+extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request.Create.Asset {
+    public var description: String { rawValue }
+}
+
+extension CoinbaseDeveloperPlatformContracts1.Acceptance.TopUpLinks.Request.Create {
+    public enum Asset: String, Hashable, Sendable, JSON.Coded, CustomStringConvertible {
+        case usdc
     }
 }

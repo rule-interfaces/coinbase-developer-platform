@@ -1,4 +1,4 @@
-public import Coinbase_DeveloperPlatform_Contracts_1
+import Coinbase_DeveloperPlatform_Contracts_1
 public import Coinbase_DeveloperPlatform_Types
 public import Coinbase_DeveloperPlatform_Types_1
 
@@ -16,9 +16,26 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Item.Lend {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Evm.Item.Lend.Withdraw {
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Lend.Withdraw.Request.CreateQuery,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Lend.Withdraw.Request.Create
+        vaultId: String,
+        projectId: String? = nil,
+        amount: String? = nil,
+        withdrawAll: Bool? = nil,
+        receiver: String? = nil,
+        maxSlippageBps: Int64? = nil,
+        walletSecretId: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EoaVaultWithdrawResponse {
-        try await self.contract.embeddedWalletApi.endUsers.evm.lend.withdraw.create(userId: self.userId, address: self.address, query, request)
+        try await self.contract.embeddedWalletApi.endUsers.evm.lend.withdraw.create(
+            userId: self.userId,
+            address: self.address,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Lend.Withdraw.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Evm.Lend.Withdraw.Request.Create(
+                vaultId: vaultId,
+                amount: amount,
+                withdrawAll: withdrawAll,
+                receiver: receiver,
+                maxSlippageBps: maxSlippageBps,
+                walletSecretId: walletSecretId
+            )
+        )
     }
 }

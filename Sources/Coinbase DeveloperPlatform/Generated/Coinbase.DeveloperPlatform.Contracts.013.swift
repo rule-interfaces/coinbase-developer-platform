@@ -1,5 +1,5 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
+public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path {
     public struct EndUsers: Sendable {
@@ -21,9 +21,15 @@ extension Coinbase.DeveloperPlatform.Path.EndUsers {
     }
 
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.EndUsers.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EndUsers.Request.Create
+        authenticationMethods: [Coinbase.DeveloperPlatform.AuthenticationMethod],
+        userId: String? = nil,
+        evmAccount: CoinbaseDeveloperPlatformContracts1.EndUsers.Request.Create.EvmAccount? = nil,
+        solanaAccount: CoinbaseDeveloperPlatformContracts1.EndUsers.Request.Create.SolanaAccount? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EndUser {
-        try await self.contract.endUsers.create(headers, request)
+        try await self.contract.endUsers.create(
+            CoinbaseDeveloperPlatformContracts1.EndUsers.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.EndUsers.Request.Create(authenticationMethods: authenticationMethods, userId: userId, evmAccount: evmAccount, solanaAccount: solanaAccount)
+        )
     }
 }

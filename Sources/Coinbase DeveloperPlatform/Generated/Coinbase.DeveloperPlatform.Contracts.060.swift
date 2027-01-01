@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Sign {
     public struct X402Payment: Sendable {
@@ -14,10 +13,24 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Sign {
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Solana.Sign.X402Payment {
     public func create(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Request.CreateQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Request.Create
+        paymentRequired: Coinbase.DeveloperPlatform.X402PaymentRequired,
+        acceptsIndex: Int64,
+        address: String,
+        projectId: String? = nil,
+        walletSecretId: String? = nil,
+        xIdempotencyKey: String? = nil,
+        xDeveloperAuth: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Reply.Create {
-        try await self.contract.embeddedWalletApi.endUsers.solana.sign.x402Payment.create(userId: self.userId, query, headers, request)
+        try await self.contract.embeddedWalletApi.endUsers.solana.sign.x402Payment.create(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Request.CreateQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey, xDeveloperAuth: xDeveloperAuth),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Solana.Sign.X402Payment.Request.Create(
+                paymentRequired: paymentRequired,
+                acceptsIndex: acceptsIndex,
+                address: address,
+                walletSecretId: walletSecretId
+            )
+        )
     }
 }

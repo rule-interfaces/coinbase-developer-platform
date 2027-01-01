@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 
 extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User {
     public struct Delegation: Sendable {
@@ -20,11 +19,13 @@ extension Coinbase.DeveloperPlatform.Path.EmbeddedWalletApi.User.Delegation {
         )
     }
 
-    public func delete(
-        _ query: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request.DeleteQuery,
-        _ headers: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request.DeleteHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request.Delete
-    ) async throws(Coinbase.DeveloperPlatform.Failure) {
-        try await self.contract.embeddedWalletApi.endUsers.delegation.delete(userId: self.userId, query, headers, request)
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
+    public func delete(projectId: String? = nil, walletSecretId: String? = nil, xDeveloperAuth: String? = nil, xIdempotencyKey: String? = nil) async throws(Coinbase.DeveloperPlatform.Failure) {
+        try await self.contract.embeddedWalletApi.endUsers.delegation.delete(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request.DeleteQuery(projectId: projectId),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request.DeleteHeaders(xDeveloperAuth: xDeveloperAuth, xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.EmbeddedWalletApi.EndUsers.Delegation.Request.Delete(walletSecretId: walletSecretId)
+        )
     }
 }

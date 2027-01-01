@@ -1,5 +1,5 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
+public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path.EndUsers {
     public struct Import: Sendable {
@@ -13,9 +13,15 @@ extension Coinbase.DeveloperPlatform.Path.EndUsers {
 
 extension Coinbase.DeveloperPlatform.Path.EndUsers.Import {
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.EndUsers.Import.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EndUsers.Import.Request.Create
+        userId: String,
+        authenticationMethods: [Coinbase.DeveloperPlatform.AuthenticationMethod],
+        encryptedPrivateKey: String,
+        keyType: CoinbaseDeveloperPlatformContracts1.EndUsers.Import.Request.Create.KeyType,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.EndUser {
-        try await self.contract.endUsers.`import`.create(headers, request)
+        try await self.contract.endUsers.`import`.create(
+            CoinbaseDeveloperPlatformContracts1.EndUsers.Import.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.EndUsers.Import.Request.Create(userId: userId, authenticationMethods: authenticationMethods, encryptedPrivateKey: encryptedPrivateKey, keyType: keyType)
+        )
     }
 }

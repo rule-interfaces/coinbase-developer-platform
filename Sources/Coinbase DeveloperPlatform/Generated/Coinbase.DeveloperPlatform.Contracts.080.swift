@@ -1,5 +1,6 @@
 public import Coinbase_DeveloperPlatform_Contracts_2
-public import Coinbase_DeveloperPlatform_Types
+public import Coinbase_DeveloperPlatform_Types_1
+public import JSON
 
 extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Sign {
     public struct TypedData: Sendable {
@@ -14,9 +15,16 @@ extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Sign {
 
 extension Coinbase.DeveloperPlatform.Path.Evm.Accounts.Item.Sign.TypedData {
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.TypedData.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.TypedData.Request.Create
+        domain: Coinbase.DeveloperPlatform.EIP712Domain,
+        types: JSON,
+        primaryType: String,
+        message: JSON,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.TypedData.Reply.Create {
-        try await self.contract.evm.accounts.sign.typedData.create(address: self.address, headers, request)
+        try await self.contract.evm.accounts.sign.typedData.create(
+            address: self.address,
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.TypedData.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts2.Evm.Accounts.Sign.TypedData.Request.Create(domain: domain, types: types, primaryType: primaryType, message: message)
+        )
     }
 }

@@ -1,5 +1,5 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
+public import Coinbase_DeveloperPlatform_Types_1
 
 extension Coinbase.DeveloperPlatform.Path.PaymentSession {
     public struct Voids: Sendable {
@@ -21,9 +21,15 @@ extension Coinbase.DeveloperPlatform.Path.PaymentSession.Voids {
     }
 
     public func create(
-        _ headers: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Voids.Request.CreateHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.PaymentSessions.Voids.Request.Create
+        metadata: [String: String]? = nil,
+        externalReferenceId: String? = nil,
+        customerDisplay: Coinbase.DeveloperPlatform.OperationCustomerDisplay? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> Coinbase.DeveloperPlatform.Void {
-        try await self.contract.paymentSessions.voids.create(paymentSessionId: self.paymentSessionId, headers, request)
+        try await self.contract.paymentSessions.voids.create(
+            paymentSessionId: self.paymentSessionId,
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Voids.Request.CreateHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.PaymentSessions.Voids.Request.Create(metadata: metadata, externalReferenceId: externalReferenceId, customerDisplay: customerDisplay)
+        )
     }
 }

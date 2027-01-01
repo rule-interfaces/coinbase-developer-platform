@@ -1,5 +1,4 @@
 public import Coinbase_DeveloperPlatform_Contracts_1
-public import Coinbase_DeveloperPlatform_Types
 public import JSON
 
 extension Coinbase.DeveloperPlatform.Path {
@@ -24,10 +23,14 @@ extension Coinbase.DeveloperPlatform.Path.User {
     }
 
     public func evmSmartAccount(
-        _ headers: CoinbaseDeveloperPlatformContracts1.EndUsers.Request.EvmSmartAccountHeaders,
-        _ request: CoinbaseDeveloperPlatformContracts1.EndUsers.Request.EvmSmartAccount
+        enableSpendPermissions: Bool? = nil,
+        xIdempotencyKey: String? = nil
     ) async throws(Coinbase.DeveloperPlatform.Failure) -> CoinbaseDeveloperPlatformContracts1.EndUsers.Reply.EvmSmartAccount {
-        try await self.contract.endUsers.evmSmartAccount(userId: self.userId, headers, request)
+        try await self.contract.endUsers.evmSmartAccount(
+            userId: self.userId,
+            CoinbaseDeveloperPlatformContracts1.EndUsers.Request.EvmSmartAccountHeaders(xIdempotencyKey: xIdempotencyKey),
+            CoinbaseDeveloperPlatformContracts1.EndUsers.Request.EvmSmartAccount(enableSpendPermissions: enableSpendPermissions)
+        )
     }
 
     public func solana(

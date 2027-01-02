@@ -29,7 +29,7 @@
 
         @Test
         func `Alternatives read from a stream`() {
-            let bytes: [Byte] = "1".utf8.map(Byte.init(bitPattern:))
+            let bytes: [Byte] = [Byte](utf8: "1")
             let coder = Coinbase.DeveloperPlatform.Alternatives<Swift.Bool>(
                 read: { _ in true },
                 write: { _ throws(JSON.Error) in .null }

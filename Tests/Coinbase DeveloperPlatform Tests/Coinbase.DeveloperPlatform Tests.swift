@@ -26,7 +26,7 @@
 
         static func base64(_ bytes: [UInt8]) -> Swift.String {
             var codes: [ASCII.Code] = []
-            IETF.RFC.`4648`.Base64.encode(bytes.map(Byte.init(bitPattern:)), into: &codes, padding: .included)
+            IETF.RFC.`4648`.Base64.encode([Byte](bitPatterns: bytes), into: &codes, padding: .included)
             return Swift::String(decoding: codes.map { $0.byte.bitPattern }, as: UTF8.self)
         }
 
@@ -57,7 +57,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"address":"0x1"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"address":"0x1"}"#))
             }
             let client = try Coinbase.DeveloperPlatform.client(
                 at: Coinbase.DeveloperPlatform.origin(),
@@ -84,7 +84,7 @@
             #expect(request.method == .post)
             #expect(request.target.reference == "https://api.cdp.coinbase.com/platform/v2/evm/accounts")
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"name":"my-wallet"}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"name":"my-wallet"}"#)
 
             let bearer = try #require(request.headers[.authorization].map(\.text).first)
             #expect(bearer.hasPrefix("Bearer "))
@@ -105,15 +105,15 @@
 
             let wallet = try #require(request.headers[.init(unchecked: "X-Wallet-Auth")].map(\.text).first)
             let signed = try Self.token(wallet)
-            let body = NIST.FIPS.`180`.SHA256.digest(#"{"name":"my-wallet"}"#.utf8.map(Byte.init(bitPattern:))).hex
+            let body = NIST.FIPS.`180`.SHA256.digest([Byte](utf8: #"{"name":"my-wallet"}"#)).hex
             #expect(signed.claims["reqHash"] == .string(body))
             #expect(signed.jws.isValid(by: .init(try NIST.FIPS.`186`.ECDSA.P256.PrivateKey(rawRepresentation: Self.scalar).publicKey)))
         }
 
         @Test
         func `the body is hashed with the members of every object in order`() {
-            let unordered = #"{"b":{"d":1,"c":2},"a":3}"#.utf8.map(Byte.init(bitPattern:))
-            let ordered = #"{"a":3,"b":{"c":2,"d":1}}"#.utf8.map(Byte.init(bitPattern:))
+            let unordered = [Byte](utf8: #"{"b":{"d":1,"c":2},"a":3}"#)
+            let ordered = [Byte](utf8: #"{"a":3,"b":{"c":2,"d":1}}"#)
 
             #expect(Coinbase.DeveloperPlatform.Authentication.digest(unordered) == NIST.FIPS.`180`.SHA256.digest(ordered).hex)
         }
